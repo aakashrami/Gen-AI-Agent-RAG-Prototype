@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=80.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "GenAI_Agent_RAG_POC"
+version = "0.1.0"
+description = "A RAG prototype for a QMS Reliability Engineering Copilot."
+requires-python = ">=3.13"
+dependencies = [
+    # BEFORE INSTALLTION Package (before installing: pip install -e .)
+    # Install Local Libraries first
+    # run: pip install -e "C:\Users\aakas\PycharmProjects\Python_Utilities_Custom"
+    "langchain",
+    "langchain-google-genai",
+    "chromadb",
+    "sentence-transformers",
+    "pypdf",
+    "python-dotenv",
+    "langchain-community"
+]
