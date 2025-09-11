@@ -1,6 +1,7 @@
 import os
 import argparse
 from dotenv import load_dotenv
+from pathlib import Path
 
 from langchain_google_genai import GoogleGenerativeAI
 from langchain.prompts import PromptTemplate
@@ -16,11 +17,16 @@ LLM_MODEL_NAME = "gemini-pro"
 
 def main():
     """Main function to run the Q&A chain."""
+    # --- LOAD ENVIRONMENT VARIABLES ---
+    # Build a path to the .env file from the current script's location
+    env_path = Path(__file__).parent.parent.parent / '.env'
+    load_dotenv(dotenv_path=env_path) # <-- Explicitly provide the path
     # Load Google API Key from .env file
-    load_dotenv()
     if not os.getenv("GOOGLE_API_KEY"):
         print("Error: GOOGLE_API_KEY not found. Please create a .env file.")
         return
+    #else:
+    #    print("found")
 
     # --- PARSE COMMAND-LINE ARGUMENTS ---
     parser = argparse.ArgumentParser(description="Ask a question to the QMS Copilot.")
